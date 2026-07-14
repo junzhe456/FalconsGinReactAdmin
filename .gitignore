@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vite/
+*.local
+.env
+.DS_Store
+Thumbs.db
+*.log
+backend/cmd/
+backend/internal/
+backend/pkg/
+backend/static/
+backend/docs/
