@@ -1,0 +1,73 @@
+:root {
+  --primary: #1677ff;
+  --primary-light: #4096ff;
+  --primary-dark: #0958d9;
+  --secondary: #13c2c2;
+  --success: #52c41a;
+  --warning: #faad14;
+  --error: #f5222d;
+  --white: #ffffff;
+  --gray-1: #fafafa;
+  --gray-2: #f5f5f5;
+  --gray-3: #f0f0f0;
+  --gray-4: #d9d9d9;
+  --gray-5: #bfbfbf;
+  --gray-6: #8c8c8c;
+  --gray-7: #595959;
+  --gray-8: #262626;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-5);
+}
+
+/* Ant Design 主题定制 */
+.ant-layout {
+  background: var(--gray-1);
+}
+
+.ant-card {
+  border-radius: 12px;
+  border: 1px solid var(--gray-3);
+}
+
+.ant-card:hover {
+  border-color: var(--primary-light);
+}
+
+.ant-btn-primary {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  border: none;
+}
+
+.ant-btn-primary:hover {
+  opacity: 0.9;
+}
