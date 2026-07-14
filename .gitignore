@@ -3,11 +3,10 @@ dist/
 .vite/
 *.local
 .env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 .DS_Store
 Thumbs.db
 *.log
-backend/cmd/
-backend/internal/
-backend/pkg/
-backend/static/
-backend/docs/

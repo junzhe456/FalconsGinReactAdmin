@@ -1,5 +1,5 @@
 /* ============================================================
-   FalconsGinReactAdmin - 现代化科技主题 v2.0
+   FalconsGinReactAdmin - 现代化科技主题 v3.0
    主题名称: 如意国风科技蓝 · 玻璃拟态增强版
    设计理念: 玻璃拟态 + 渐变科技蓝 + 3D动画 + 粒子动效
    ============================================================ */
@@ -8,47 +8,60 @@
 :root {
   /* 主色系 - 如意国风科技蓝 */
   --primary: #1677ff;
+  --primary-rgb: 22, 119, 255;
   --primary-light: #4096ff;
   --primary-dark: #0958d9;
   --primary-gradient: linear-gradient(135deg, #1677ff 0%, #13c2c2 50%, #0958d9 100%);
-  --primary-gradient-soft: linear-gradient(135deg, rgba(22, 119, 255, 0.08) 0%, rgba(19, 194, 194, 0.08) 100%);
+  --primary-gradient-soft: linear-gradient(135deg, rgba(22, 119, 255, 0.12) 0%, rgba(19, 194, 194, 0.12) 100%);
 
   /* 辅助色系 */
   --secondary: #13c2c2;
+  --secondary-rgb: 19, 194, 194;
   --accent-purple: #722ed1;
   --accent-gold: #faad14;
   --success: #52c41a;
+  --success-rgb: 82, 196, 26;
   --warning: #fa8c16;
   --danger: #f5222d;
 
-  /* 玻璃拟态色系 */
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-dark: rgba(255, 255, 255, 0.85);
+  /* 浅色背景色系（科技感 - 明亮版） */
+  --bg-deep: #fff5ed;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-sidebar: rgba(255, 255, 255, 0.96);
+  --bg-header: linear-gradient(135deg, rgba(22, 119, 255, 0.95), rgba(19, 194, 194, 0.9));
+
+  /* 玻璃拟态系统 */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-bg-hover: rgba(255, 255, 255, 0.92);
   --glass-border: rgba(255, 255, 255, 0.25);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  --glass-border-hover: rgba(22, 119, 255, 0.3);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --glass-shadow-hover: 0 12px 40px rgba(22, 119, 255, 0.15);
   --glass-blur: blur(20px);
+  --glass-blur-strong: blur(40px);
 
   /* 三维阴影系统 */
-  --shadow-sm: 0 2px 8px rgba(22, 119, 255, 0.06);
-  --shadow-md: 0 4px 16px rgba(22, 119, 255, 0.1);
-  --shadow-lg: 0 8px 32px rgba(22, 119, 255, 0.12);
-  --shadow-glow: 0 0 20px rgba(22, 119, 255, 0.3), 0 0 40px rgba(19, 194, 194, 0.1);
+  --shadow-sm: 0 2px 8px rgba(22, 119, 255, 0.08);
+  --shadow-md: 0 4px 16px rgba(22, 119, 255, 0.12);
+  --shadow-lg: 0 8px 32px rgba(22, 119, 255, 0.15);
+  --shadow-glow: 0 0 20px rgba(22, 119, 255, 0.25), 0 0 40px rgba(19, 194, 194, 0.1);
 
   /* 布局尺寸 */
   --header-height: 64px;
   --sidebar-width: 256px;
   --sidebar-collapsed-width: 80px;
 
-  /* 圆角 */
+  /* 圆角系统 */
   --radius-sm: 6px;
-  --radius-md: 12px;
+  --radius-md: 10px;
   --radius-lg: 16px;
   --radius-xl: 24px;
 
-  /* 动画时长 */
+  /* 动画系统 */
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* --- 2. 背景动画 --- */
@@ -78,6 +91,11 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -86,6 +104,37 @@
 @keyframes shimmer {
   0% { background-position: -200% center; }
   100% { background-position: 200% center; }
+}
+
+
+/* 徽标呼吸动画 */
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 119, 255, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(22, 119, 255, 0); }
+}
+
+/* 涟漪扩散动画 */
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* 数字跳动动画 */
+@keyframes count-up {
+  from { 
+    opacity: 0; 
+    transform: translateY(15px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* 旋转动画 */
+@keyframes rotate-loading {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* --- 3. 基础样式 --- */
@@ -99,11 +148,11 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   overflow: hidden;
   height: 100vh;
-  background: #0a1628;
-  color: #e8edf5;
+  background: var(--bg-deep);
+  color: #262626;
 }
 
-/* 动态粒子背景层 */
+/* 暖色渐变光晕 */
 body::before {
   content: '';
   position: fixed;
@@ -111,16 +160,14 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-  background:
-    radial-gradient(ellipse at 20% 50%, rgba(22, 119, 255, 0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(19, 194, 194, 0.1) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(114, 46, 209, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 0% 100%, rgba(22, 119, 255, 0.06) 0%, transparent 50%);
+  background: 
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(255, 200, 150, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(255, 180, 120, 0.08) 0%, transparent 50%);
   pointer-events: none;
-  z-index: -1;
+  z-index: -2;
 }
 
-/* 网格背景（微妙的科技感） */
+/* 暖色微网格 */
 body::after {
   content: '';
   position: fixed;
@@ -128,13 +175,14 @@ body::after {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image:
-    linear-gradient(rgba(22, 119, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(22, 119, 255, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(rgba(220, 180, 140, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 180, 140, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
   pointer-events: none;
   z-index: -1;
 }
+
 
 /* --- 4. 滚动条样式（科技感） --- */
 ::-webkit-scrollbar {
@@ -143,13 +191,14 @@ body::after {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--primary), var(--secondary));
   border-radius: 3px;
+  transition: all var(--transition-fast);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -158,19 +207,64 @@ body::after {
 
 /* --- 5. 玻璃拟态通用类 --- */
 .glass-card {
-  background: var(--glass-bg-dark);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--glass-shadow);
   transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
 }
 
 .glass-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg), var(--shadow-glow);
-  border-color: rgba(22, 119, 255, 0.3);
+  background: var(--glass-bg-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--glass-shadow-hover), var(--shadow-glow);
+  border-color: var(--glass-border-hover);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+/* 光线扫描效果 */
+.glass-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(22, 119, 255, 0.03) 45%,
+    rgba(19, 194, 194, 0.05) 50%,
+    rgba(22, 119, 255, 0.03) 55%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+.glass-card:hover::after {
+  opacity: 1;
+  animation: shimmer 0.8s ease-out;
 }
 
 /* --- 6. 渐变标题动画 --- */
@@ -180,16 +274,16 @@ body::after {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   background-size: 200% auto;
-  animation: shimmer 3s ease-in-out infinite;
+  animation: shimmer 4s ease-in-out infinite;
 }
 
-/* --- 7. 按钮动效 --- */
+/* --- 7. 科技按钮 --- */
 .btn-tech {
   background: var(--primary-gradient);
   border: none;
   border-radius: var(--radius-md);
   color: white;
-  padding: 8px 24px;
+  padding: 10px 28px;
   font-weight: 500;
   cursor: pointer;
   transition: all var(--transition-normal);
@@ -197,18 +291,18 @@ body::after {
   box-shadow: 0 4px 15px rgba(22, 119, 255, 0.3);
   position: relative;
   overflow: hidden;
+  letter-spacing: 0.5px;
 }
 
 .btn-tech::before {
   content: '';
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity var(--transition-normal);
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s;
 }
 
 .btn-tech:hover {
@@ -218,45 +312,20 @@ body::after {
 }
 
 .btn-tech:hover::before {
-  opacity: 1;
+  left: 100%;
 }
 
-/* --- 8. 3D翻转动画 --- */
+.btn-tech:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(22, 119, 255, 0.3);
+}
+
+/* --- 8. 3D 翻转动画容器 --- */
 .perspective-container {
   perspective: 1000px;
 }
 
-.flip-card-inner {
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
-}
-
-.flip-card:hover .flip-card-inner {
-  transform: rotateY(180deg);
-}
-
-/* --- 9. 数据指标动画 --- */
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.stat-item {
-  animation: count-up 0.6s ease-out forwards;
-  opacity: 0;
-}
-
-.stat-item:nth-child(1) { animation-delay: 0.1s; }
-.stat-item:nth-child(2) { animation-delay: 0.2s; }
-.stat-item:nth-child(3) { animation-delay: 0.3s; }
-.stat-item:nth-child(4) { animation-delay: 0.4s; }
-
-/* --- 10. 加载动画 --- */
-@keyframes rotate-loading {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
+/* --- 9. 加载器 --- */
 .loading-spinner {
   width: 40px;
   height: 40px;
@@ -264,4 +333,31 @@ body::after {
   border-top-color: var(--primary);
   border-radius: 50%;
   animation: rotate-loading 0.8s linear infinite;
+}
+
+/* --- 10. 动画延迟工具类 --- */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+.delay-6 { animation-delay: 0.6s; }
+.delay-7 { animation-delay: 0.7s; }
+.delay-8 { animation-delay: 0.8s; }
+
+/* 入场动画 */
+.animate-fade-in {
+  animation: fade-in var(--transition-normal) ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-in-up var(--transition-normal) ease-out forwards;
+}
+
+.animate-slide-left {
+  animation: slide-in-left var(--transition-normal) ease-out forwards;
+}
+
+.animate-slide-right {
+  animation: slide-in-right var(--transition-normal) ease-out forwards;
 }
