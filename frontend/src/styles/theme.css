@@ -1,0 +1,267 @@
+/* ============================================================
+   FalconsGinReactAdmin - 现代化科技主题 v2.0
+   主题名称: 如意国风科技蓝 · 玻璃拟态增强版
+   设计理念: 玻璃拟态 + 渐变科技蓝 + 3D动画 + 粒子动效
+   ============================================================ */
+
+/* --- 1. CSS 自定义属性（主题变量） --- */
+:root {
+  /* 主色系 - 如意国风科技蓝 */
+  --primary: #1677ff;
+  --primary-light: #4096ff;
+  --primary-dark: #0958d9;
+  --primary-gradient: linear-gradient(135deg, #1677ff 0%, #13c2c2 50%, #0958d9 100%);
+  --primary-gradient-soft: linear-gradient(135deg, rgba(22, 119, 255, 0.08) 0%, rgba(19, 194, 194, 0.08) 100%);
+
+  /* 辅助色系 */
+  --secondary: #13c2c2;
+  --accent-purple: #722ed1;
+  --accent-gold: #faad14;
+  --success: #52c41a;
+  --warning: #fa8c16;
+  --danger: #f5222d;
+
+  /* 玻璃拟态色系 */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-dark: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  --glass-blur: blur(20px);
+
+  /* 三维阴影系统 */
+  --shadow-sm: 0 2px 8px rgba(22, 119, 255, 0.06);
+  --shadow-md: 0 4px 16px rgba(22, 119, 255, 0.1);
+  --shadow-lg: 0 8px 32px rgba(22, 119, 255, 0.12);
+  --shadow-glow: 0 0 20px rgba(22, 119, 255, 0.3), 0 0 40px rgba(19, 194, 194, 0.1);
+
+  /* 布局尺寸 */
+  --header-height: 64px;
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 80px;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* 动画时长 */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- 2. 背景动画 --- */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* --- 3. 基础样式 --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  background: #0a1628;
+  color: #e8edf5;
+}
+
+/* 动态粒子背景层 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(22, 119, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(19, 194, 194, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(114, 46, 209, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(22, 119, 255, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 网格背景（微妙的科技感） */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(22, 119, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 119, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* --- 4. 滚动条样式（科技感） --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* --- 5. 玻璃拟态通用类 --- */
+.glass-card {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-normal);
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  border-color: rgba(22, 119, 255, 0.3);
+}
+
+/* --- 6. 渐变标题动画 --- */
+.gradient-text {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* --- 7. 按钮动效 --- */
+.btn-tech {
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: var(--radius-md);
+  color: white;
+  padding: 8px 24px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  background-size: 200% auto;
+  box-shadow: 0 4px 15px rgba(22, 119, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-tech::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.btn-tech:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(22, 119, 255, 0.4);
+  background-position: right center;
+}
+
+.btn-tech:hover::before {
+  opacity: 1;
+}
+
+/* --- 8. 3D翻转动画 --- */
+.perspective-container {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* --- 9. 数据指标动画 --- */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-item {
+  animation: count-up 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.stat-item:nth-child(1) { animation-delay: 0.1s; }
+.stat-item:nth-child(2) { animation-delay: 0.2s; }
+.stat-item:nth-child(3) { animation-delay: 0.3s; }
+.stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+/* --- 10. 加载动画 --- */
+@keyframes rotate-loading {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(22, 119, 255, 0.1);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: rotate-loading 0.8s linear infinite;
+}

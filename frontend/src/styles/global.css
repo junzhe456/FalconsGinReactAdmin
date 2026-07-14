@@ -1,73 +1,138 @@
-:root {
-  --primary: #1677ff;
-  --primary-light: #4096ff;
-  --primary-dark: #0958d9;
-  --secondary: #13c2c2;
-  --success: #52c41a;
-  --warning: #faad14;
-  --error: #f5222d;
-  --white: #ffffff;
-  --gray-1: #fafafa;
-  --gray-2: #f5f5f5;
-  --gray-3: #f0f0f0;
-  --gray-4: #d9d9d9;
-  --gray-5: #bfbfbf;
-  --gray-6: #8c8c8c;
-  --gray-7: #595959;
-  --gray-8: #262626;
-}
+@import './theme.css';
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body, #root {
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-}
-
-/* 滚动条样式 */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--gray-2);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--gray-4);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--gray-5);
-}
-
-/* Ant Design 主题定制 */
+/* 重置 Ant Design 组件样式以适配黑暗科技主题 */
 .ant-layout {
-  background: var(--gray-1);
+  background: transparent !important;
+}
+
+.ant-layout-header {
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  background: linear-gradient(90deg, 
+    rgba(22, 119, 255, 0.85), 
+    rgba(19, 194, 194, 0.85)
+  ) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.ant-layout-sider {
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.ant-layout-content {
+  background: transparent !important;
 }
 
 .ant-card {
-  border-radius: 12px;
-  border: 1px solid var(--gray-3);
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .ant-card:hover {
-  border-color: var(--primary-light);
+  transform: translateY(-4px) !important;
+  border-color: rgba(22, 119, 255, 0.3) !important;
+  box-shadow: 0 12px 40px rgba(22, 119, 255, 0.15), 0 0 20px rgba(19, 194, 194, 0.05) !important;
+}
+
+.ant-card .ant-card-head {
+  color: rgba(255, 255, 255, 0.9) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.ant-statistic-title {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.ant-statistic-content {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.ant-menu-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.ant-menu-item-selected {
+  background: rgba(22, 119, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+.ant-alert {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.ant-alert-info {
+  background: rgba(22, 119, 255, 0.12) !important;
+  border: 1px solid rgba(22, 119, 255, 0.2) !important;
+}
+
+.ant-table {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.ant-table-thead > tr > th {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(22, 119, 255, 0.06) !important;
+}
+
+.ant-tag {
+  backdrop-filter: blur(4px) !important;
+}
+
+.ant-timeline-item-content {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.ant-progress-bg {
+  border-radius: 4px !important;
+}
+
+.ant-progress-text {
+  color: rgba(255, 255, 255, 0.7) !important;
 }
 
 .ant-btn-primary {
-  background: linear-gradient(45deg, var(--primary), var(--secondary));
-  border: none;
+  background: linear-gradient(135deg, #1677ff, #13c2c2) !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(22, 119, 255, 0.3) !important;
 }
 
 .ant-btn-primary:hover {
-  opacity: 0.9;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 24px rgba(22, 119, 255, 0.4) !important;
+}
+
+.ant-spin-dot-item {
+  background-color: #1677ff !important;
+}
+
+/* 菜单项动画 */
+.ant-menu-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border-radius: 8px !important;
+  margin: 4px 8px !important;
+}
+
+.ant-layout-sider-trigger {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(8px) !important;
 }
